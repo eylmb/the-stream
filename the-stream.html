@@ -1,211 +1,820 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Collective Consciousness</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Stream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #09090f;
-      --panel: #12121c;
-      --text: #ececff;
-      --muted: #adadc9;
-      --accent: #8d6bff;
-      --accent-soft: rgba(141, 107, 255, 0.2);
-      --border: rgba(255, 255, 255, 0.08);
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      min-height: 100vh;
-      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(141, 107, 255, 0.16), transparent 38%),
-        radial-gradient(circle at 80% 0%, rgba(141, 107, 255, 0.12), transparent 30%),
-        var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a1a;
+      color: #f4f4f8;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    #page1 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    #page1 .network-canvas-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    #page2 {
+      display: none;
+      opacity: 0;
+      position: relative;
+      z-index: 11;
+      min-height: 100dvh;
+    }
+
+    #page2 .network-canvas-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    #transition {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 20;
+      background: #000000;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page--home {
+      min-height: 100dvh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 5vw, 2rem);
     }
 
-    .container {
+    .content {
       width: 100%;
-      max-width: 760px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 2rem;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(2px);
-    }
-
-    h1 {
-      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
-      letter-spacing: 0.02em;
-      margin-bottom: 0.8rem;
-    }
-
-    .tagline {
-      display: block;
-      font-weight: 500;
-      color: var(--accent);
-      margin-top: 0.25rem;
-    }
-
-    .intro {
-      color: var(--muted);
-      margin-bottom: 1.8rem;
-      max-width: 65ch;
-    }
-
-    .thoughts {
-      margin-bottom: 1.8rem;
-    }
-
-    .thoughts h2 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.8rem;
-    }
-
-    .entry {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 0.8rem 0.95rem;
-      margin-bottom: 0.7rem;
-      color: #f4f4ff;
-      font-size: 0.95rem;
-    }
-
-    .email-section {
-      margin-top: 0.4rem;
-    }
-
-    .email-label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-
-    form {
-      display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    input[type="email"] {
-      flex: 1 1 230px;
-      min-height: 44px;
-      padding: 0.75rem 0.9rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #11111a;
-      color: var(--text);
-      outline: none;
-      transition: border-color 120ms ease, box-shadow 120ms ease;
-    }
-
-    input[type="email"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    button {
-      min-height: 44px;
-      padding: 0.75rem 1rem;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 120ms ease, filter 120ms ease;
-    }
-
-    button:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: translateY(0);
-    }
-
-    footer {
-      margin-top: 2rem;
-      font-size: 0.84rem;
-      color: #8d8db1;
+      max-width: 36rem;
       text-align: center;
     }
 
-    @media (max-width: 520px) {
-      .container {
-        padding: 1.3rem 1rem;
-        border-radius: 14px;
-      }
+    .label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      font-variant: all-small-caps;
+      text-transform: uppercase;
+      color: #8B5CF6;
+      margin-bottom: 1.25rem;
+    }
 
-      form {
-        flex-direction: column;
-      }
+    .headline {
+      font-size: clamp(2rem, 7vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
 
-      button {
-        width: 100%;
+    .subtitle {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.58);
+      text-align: center;
+      max-width: 28rem;
+      margin: 0 auto 2.25rem;
+    }
+
+    .subtitle-line {
+      display: block;
+    }
+
+    .subtitle-line + .subtitle-line {
+      margin-top: 0.35rem;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .card {
+      background: rgba(18, 18, 40, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      border-left: 2px solid rgba(139, 92, 246, 0.35);
+      border-radius: 12px;
+      padding: 1rem 1.125rem;
+      box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .card q {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(244, 244, 248, 0.92);
+      quotes: '"' '"' "'" "'";
+    }
+
+    .card q::before { content: open-quote; color: #06B6D4; opacity: 0.7; }
+    .card q::after { content: close-quote; color: #06B6D4; opacity: 0.7; }
+
+    .card-meta {
+      margin-top: 0.625rem;
+      font-size: 0.75rem;
+      color: rgba(180, 180, 200, 0.45);
+      font-weight: 400;
+    }
+
+    .enter-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .btn-enter {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 1.125rem 2.75rem;
+      border: none;
+      border-radius: 0;
+      background: #8B5CF6;
+      color: #ffffff;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    .btn-enter:hover {
+      background: #7c3aed;
+    }
+
+    .btn-enter:active {
+      transform: scale(0.99);
+    }
+
+    .btn-enter:disabled {
+      cursor: wait;
+      opacity: 0.85;
+    }
+
+    .footer {
+      font-size: 0.6875rem;
+      color: rgba(160, 160, 190, 0.4);
+      line-height: 1.5;
+      max-width: 20rem;
+      margin: 0 auto;
+    }
+
+    /* —— Stream page —— */
+    .page--stream {
+      min-height: 100dvh;
+      padding: clamp(2rem, 6vw, 3.5rem) clamp(1rem, 5vw, 2rem) clamp(2.5rem, 8vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stream-inner {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .stream-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.38em;
+      font-variant: all-small-caps;
+      text-transform: uppercase;
+      color: rgba(139, 92, 246, 0.55);
+      margin-bottom: 1.5rem;
+    }
+
+    .stream-heading {
+      font-size: clamp(1.65rem, 5.2vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+    }
+
+    .stream-prose {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.62);
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .stream-prose:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .stream-divider {
+      width: 100px;
+      height: 1px;
+      margin: 2.75rem auto;
+      background: rgba(139, 92, 246, 0.4);
+      border: none;
+    }
+
+    .stream-form-title {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      font-variant: all-small-caps;
+      text-transform: uppercase;
+      color: #8B5CF6;
+      margin-bottom: 1.25rem;
+    }
+
+    .stream-form {
+      text-align: left;
+    }
+
+    .stream-textarea {
+      display: block;
+      width: 100%;
+      min-height: 7.5rem;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      line-height: 1.5;
+      padding: 0.875rem 1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      background: rgba(10, 10, 26, 0.75);
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stream-textarea::placeholder {
+      color: rgba(180, 180, 200, 0.42);
+    }
+
+    .stream-textarea:focus {
+      border-color: rgba(139, 92, 246, 0.65);
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15);
+    }
+
+    .stream-fields-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 480px) {
+      .stream-fields-row {
+        flex-direction: row;
       }
+      .stream-fields-row .stream-input-half {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .stream-input-half {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      background: rgba(10, 10, 26, 0.75);
+      color: #f4f4f8;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stream-input-half::placeholder {
+      color: rgba(180, 180, 200, 0.42);
+    }
+
+    .stream-input-half:focus {
+      border-color: rgba(139, 92, 246, 0.65);
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.12);
+    }
+
+    input[type="number"].stream-input-half {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    input[type="number"].stream-input-half::-webkit-outer-spin-button,
+    input[type="number"].stream-input-half::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .btn-stream-submit {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border: none;
+      border-radius: 0;
+      background: #8B5CF6;
+      color: #ffffff;
+      cursor: pointer;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+
+    .btn-stream-submit:hover {
+      background: #7c3aed;
+    }
+
+    .btn-stream-submit:active {
+      transform: scale(0.995);
+    }
+
+    .stream-form-note {
+      font-size: 0.6875rem;
+      font-weight: 400;
+      color: rgba(160, 160, 190, 0.45);
+      line-height: 1.45;
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    .stream-email-block {
+      margin-top: 3.25rem;
+      padding-top: 0.5rem;
+    }
+
+    .stream-email-lead {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.48);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .stream-email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 480px) {
+      .stream-email-form {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+      .stream-email-form .stream-email-input {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .stream-email-input {
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 0.65rem 0.875rem;
+      border-radius: 6px;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      background: rgba(10, 10, 26, 0.35);
+      color: #f4f4f8;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .stream-email-input::placeholder {
+      color: rgba(180, 180, 200, 0.38);
+    }
+
+    .stream-email-input:focus {
+      border-color: #8B5CF6;
+      background: rgba(10, 10, 26, 0.55);
+    }
+
+    .btn-stream-email {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.65rem 1.125rem;
+      border-radius: 6px;
+      border: 1px solid #8B5CF6;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-stream-email:hover {
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .page--stream .footer {
+      margin-top: 3rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>
-        Collective Consciousness
-        <span class="tagline">A place for thoughts you don't usually say.</span>
-      </h1>
-      <p class="intro">
-        Collective Consciousness is an anonymous space where inner thoughts can surface without names, labels, or pressure.
-        Contribute your perspective to a living stream of human reflection and see how others quietly make sense of the world.
-        Honest fragments, shared together, become something bigger than any one voice.
-      </p>
-    </header>
+  <div id="page1">
+    <canvas id="canvas-page1" class="network-canvas-bg" aria-hidden="true"></canvas>
+    <div class="page page--home">
+      <main class="content">
+        <p class="label">THE STREAM</p>
+        <h1 class="headline">Unburden yourself</h1>
+        <p class="subtitle">
+          <span class="subtitle-line">Nobody knows it's you. But everyone might feel it too.</span>
+          <span class="subtitle-line">Whatever's in your head, you're definitely not the only one.</span>
+        </p>
 
-    <section class="thoughts" aria-label="Example thought entries">
-      <h2>Recent Anonymous Thoughts</h2>
-      <article class="entry">"Sometimes I miss versions of myself that no one else noticed disappearing."</article>
-      <article class="entry">"I keep pretending I know where I'm going, but most days I'm improvising."</article>
-      <article class="entry">"Being understood feels rare, but reading strangers' thoughts reminds me I'm not alone."</article>
+        <div class="cards">
+          <article class="card">
+            <q>I feel burdened and weighed down my familys need for me, it feels suffocating</q>
+            <p class="card-meta">24 · London</p>
+          </article>
+          <article class="card">
+            <q>I love my job but I'm not paid enough, and I'm afraid when I leave I'll never experience a job like this again</q>
+            <p class="card-meta">31 · Manchester</p>
+          </article>
+          <article class="card">
+            <q>I am absolutely unable to keep my bedroom tidy unless I am having someone come over</q>
+            <p class="card-meta">27 · Bristol</p>
+          </article>
+        </div>
+
+        <div class="enter-wrap">
+          <button type="button" class="btn-enter" id="btn-enter-stream">Enter the Stream</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="page2">
+    <canvas id="canvas-page2" class="network-canvas-bg" aria-hidden="true"></canvas>
+    <section class="page page--stream" aria-label="The Stream">
+      <div class="stream-inner">
+        <p class="stream-label">COLLECTIVE CONSCIOUSNESS</p>
+        <h2 class="stream-heading" tabindex="-1">You are part of something bigger than yourself</h2>
+
+        <p class="stream-prose">The Stream is an anonymous space where human thought collects. There are no names here, no profiles, no judgement. Just the unspoken things that connect us all.</p>
+        <p class="stream-prose">What you share here becomes part of something larger — a living record of what it actually feels like to be human right now. Nobody will know it came from you.</p>
+
+        <hr class="stream-divider" />
+
+        <p class="stream-form-title">Add your thought to the stream</p>
+
+        <form class="stream-form" id="stream-thought-form" action="#" method="post" onsubmit="return false;">
+          <label class="visually-hidden" for="stream-thought">Your thought</label>
+          <textarea
+            id="stream-thought"
+            class="stream-textarea"
+            name="thought"
+            rows="5"
+            placeholder="What's the thought you never say out loud..."
+          ></textarea>
+
+          <div class="stream-fields-row">
+            <input class="stream-input-half" type="number" name="age" inputmode="numeric" min="1" max="120" placeholder="Age" />
+            <input class="stream-input-half" type="text" name="city" placeholder="City" autocomplete="address-level2" />
+          </div>
+
+          <button type="submit" class="btn-stream-submit">Add to the stream</button>
+          <p class="stream-form-note">Anonymous. Your entry will never be linked to your email or identity.</p>
+        </form>
+
+        <div class="stream-email-block">
+          <p class="stream-email-lead">Want to follow the journey as this is built?</p>
+          <form class="stream-email-form" id="stream-follow-form" action="#" method="post" onsubmit="return false;">
+            <input class="stream-email-input" type="email" name="follow_email" placeholder="your email" autocomplete="email" />
+            <button type="submit" class="btn-stream-email">Keep me updated</button>
+          </form>
+        </div>
+
+        <p class="footer">Something is being built. You'll be the first to know.</p>
+      </div>
     </section>
+  </div>
 
-    <section class="email-section" aria-label="Launch updates">
-      <label class="email-label" for="email">Get launch updates:</label>
-      <form action="#" method="post">
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="you@example.com"
-          autocomplete="email"
-          required
-        >
-        <button type="submit">It's part of the stream now.</button>
-      </form>
-    </section>
+  <div id="transition" aria-hidden="true"></div>
 
-    <footer>
-      &copy; 2026 Collective Consciousness. All rights reserved.
-    </footer>
-  </main>
+  <script>
+    (function () {
+      var PARTICLE_COUNT = 300;
+      var TRANSITION_MS = 4000;
+      var LINK_MAX_DIST = 52;
+      var LINK_MAX_DIST_SQ = LINK_MAX_DIST * LINK_MAX_DIST;
+      var LINE_ALPHA_BASE = 0.15;
+
+      function hash01(i) {
+        var s = Math.sin(i * 127.1 + 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function shapeSphere(i, n, cx, cy, R) {
+        var t = (i + 0.5) / n;
+        var phi = Math.PI * (1 + Math.sqrt(5)) * i;
+        var r = Math.sqrt(t) * R;
+        return { x: cx + r * Math.cos(phi), y: cy + r * Math.sin(phi) };
+      }
+
+      function shapeGalaxy(i, n, cx, cy, R) {
+        var arms = 4;
+        var idx = Math.floor(i / arms);
+        var arm = i % arms;
+        var denom = Math.max(1, Math.ceil(n / arms));
+        var u = (idx + 0.5) / denom;
+        var r = 0.06 * R + Math.pow(u, 0.72) * R * 0.94;
+        var angle = arm * (2 * Math.PI / arms) + u * 5 * Math.PI + (hash01(i) - 0.5) * 0.45;
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) * 0.52 };
+      }
+
+      function shapeWave(i, n, cx, cy, R) {
+        var cols = 32;
+        var row = Math.floor(i / cols);
+        var col = i % cols;
+        var xc = (col + 0.5) / cols;
+        var xr = (xc - 0.5) * 2 * R * 1.08;
+        var x = cx + xr;
+        var rows = Math.max(1, Math.ceil(n / cols));
+        var yr = (row + 0.5) / rows;
+        var wave = Math.sin((xr / R) * Math.PI * 2.15 + yr * 1.55) * R * 0.21;
+        var spread = (yr - 0.5) * R * 0.26;
+        return { x: x, y: cy + wave + spread };
+      }
+
+      function shapeCloud(i, n, cx, cy, R) {
+        var a = hash01(i * 3 + 1) * Math.PI * 2;
+        var b = hash01(i * 5 + 2);
+        var r = Math.pow(b, 0.55) * R * 1.06;
+        var fluffX = (hash01(i + 99) - 0.5) * R * 0.2;
+        var fluffY = (hash01(i + 33) - 0.5) * R * 0.16;
+        return {
+          x: cx + Math.cos(a) * r + fluffX,
+          y: cy + Math.sin(a * 1.17) * r * 0.82 + fluffY
+        };
+      }
+
+      function getShape(shapeId, i, n, cx, cy, R) {
+        switch (shapeId) {
+          case 0: return shapeSphere(i, n, cx, cy, R);
+          case 1: return shapeGalaxy(i, n, cx, cy, R);
+          case 2: return shapeWave(i, n, cx, cy, R);
+          case 3: return shapeCloud(i, n, cx, cy, R);
+          default: return shapeSphere(i, n, cx, cy, R);
+        }
+      }
+
+      function makeNetwork(canvas) {
+        var ctx = canvas.getContext('2d');
+        var particles = [];
+        var w = 0;
+        var h = 0;
+        var last = 0;
+        var active = false;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var morphPhase = 0;
+        var transProgress = 0;
+
+        function resize() {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          canvas.style.width = w + 'px';
+          canvas.style.height = h + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initParticles() {
+          particles = [];
+          for (var i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push({
+              x: 0,
+              y: 0,
+              r: 0.65 + hash01(i + 42) * 1.55
+            });
+          }
+          morphPhase = 0;
+          transProgress = 0;
+        }
+
+        function drawLines() {
+          var n = particles.length;
+          ctx.lineWidth = 0.55;
+          for (var i = 0; i < n; i++) {
+            for (var j = i + 1; j < n; j++) {
+              var a = particles[i];
+              var b = particles[j];
+              var dx = a.x - b.x;
+              var dy = a.y - b.y;
+              var distSq = dx * dx + dy * dy;
+              if (distSq > LINK_MAX_DIST_SQ || distSq < 0.25) continue;
+              var dist = Math.sqrt(distSq);
+              var falloff = 1 - dist / LINK_MAX_DIST;
+              ctx.strokeStyle = 'rgba(255, 255, 255, ' + (LINE_ALPHA_BASE * falloff) + ')';
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        function drawDots(now) {
+          var n = particles.length;
+          for (var i = 0; i < n; i++) {
+            var p = particles[i];
+            var breath = 1 + 0.1 * Math.sin(now * 0.00055 + i * 0.24);
+            var drawR = p.r * breath;
+            ctx.shadowBlur = 10 + drawR * 4;
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.75)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.shadowBlur = 0;
+        }
+
+        function tick(now) {
+          if (!active) return;
+          var dt = last ? Math.min(32, now - last) : 16;
+          last = now;
+
+          transProgress += dt / TRANSITION_MS;
+          while (transProgress >= 1) {
+            transProgress -= 1;
+            morphPhase = (morphPhase + 1) % 4;
+          }
+
+          var cx = w * 0.5;
+          var cy = h * 0.5;
+          var R = Math.min(w, h) * 0.36;
+          var tMorph = easeInOutCubic(transProgress);
+          var fromId = morphPhase;
+          var toId = (morphPhase + 1) % 4;
+          var n = particles.length;
+
+          for (var i = 0; i < n; i++) {
+            var A = getShape(fromId, i, n, cx, cy, R);
+            var B = getShape(toId, i, n, cx, cy, R);
+            var bx = Math.sin(now * 0.00032 + i * 0.19) * 0.85;
+            var by = Math.cos(now * 0.00026 + i * 0.16) * 0.85;
+            particles[i].x = A.x + (B.x - A.x) * tMorph + bx;
+            particles[i].y = A.y + (B.y - A.y) * tMorph + by;
+          }
+
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, w, h);
+
+          drawLines();
+          drawDots(now);
+        }
+
+        return {
+          boot: function () {
+            resize();
+            initParticles();
+            active = true;
+            last = 0;
+          },
+          shutdown: function () {
+            active = false;
+            last = 0;
+          },
+          refresh: function () {
+            resize();
+            initParticles();
+          },
+          tick: tick
+        };
+      }
+
+      var net1 = makeNetwork(document.getElementById('canvas-page1'));
+      var net2 = makeNetwork(document.getElementById('canvas-page2'));
+
+      function frame(now) {
+        net1.tick(now);
+        net2.tick(now);
+        requestAnimationFrame(frame);
+      }
+
+      function onResize() {
+        if (document.getElementById('page1').style.display !== 'none') net1.refresh();
+        if (document.getElementById('page2').style.display === 'block') net2.refresh();
+      }
+
+      window.addEventListener('resize', onResize);
+      net1.boot();
+      requestAnimationFrame(frame);
+
+      var transitionEl = document.getElementById('transition');
+      var page1 = document.getElementById('page1');
+      var page2 = document.getElementById('page2');
+      var btnEnter = document.getElementById('btn-enter-stream');
+      var FADE_MS = 1500;
+      var transitioned = false;
+
+      function goToStream() {
+        if (transitioned) return;
+        transitioned = true;
+        btnEnter.disabled = true;
+        transitionEl.setAttribute('aria-hidden', 'false');
+        transitionEl.style.visibility = 'visible';
+        transitionEl.style.pointerEvents = 'auto';
+        requestAnimationFrame(function () {
+          transitionEl.style.opacity = '1';
+        });
+        window.setTimeout(function () {
+          page1.style.display = 'none';
+          net1.shutdown();
+          page2.style.display = 'block';
+          page2.style.opacity = '1';
+          document.body.style.overflowY = 'auto';
+          window.scrollTo(0, 0);
+          net2.boot();
+          transitionEl.style.opacity = '0';
+          window.setTimeout(function () {
+            transitionEl.style.visibility = 'hidden';
+            transitionEl.style.pointerEvents = 'none';
+            transitionEl.setAttribute('aria-hidden', 'true');
+            var heading = page2.querySelector('.stream-heading');
+            if (heading) heading.focus({ preventScroll: true });
+          }, FADE_MS);
+        }, FADE_MS);
+      }
+
+      btnEnter.addEventListener('click', goToStream);
+    })();
+  </script>
 </body>
 </html>
