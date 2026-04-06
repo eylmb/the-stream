@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collective Consciousness</title>
+  <style>
+    :root {
+      --bg: #09090f;
+      --panel: #12121c;
+      --text: #ececff;
+      --muted: #adadc9;
+      --accent: #8d6bff;
+      --accent-soft: rgba(141, 107, 255, 0.2);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(141, 107, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 80% 0%, rgba(141, 107, 255, 0.12), transparent 30%),
+        var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.8rem;
+    }
+
+    .tagline {
+      display: block;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    .intro {
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      max-width: 65ch;
+    }
+
+    .thoughts {
+      margin-bottom: 1.8rem;
+    }
+
+    .thoughts h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .entry {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+      margin-bottom: 0.7rem;
+      color: #f4f4ff;
+      font-size: 0.95rem;
+    }
+
+    .email-section {
+      margin-top: 0.4rem;
+    }
+
+    .email-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    form {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="email"] {
+      flex: 1 1 230px;
+      min-height: 44px;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #11111a;
+      color: var(--text);
+      outline: none;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    input[type="email"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    button {
+      min-height: 44px;
+      padding: 0.75rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+
+    button:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.84rem;
+      color: #8d8db1;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 1.3rem 1rem;
+        border-radius: 14px;
+      }
+
+      form {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>
+        Collective Consciousness
+        <span class="tagline">A place for thoughts you don't usually say.</span>
+      </h1>
+      <p class="intro">
+        Collective Consciousness is an anonymous space where inner thoughts can surface without names, labels, or pressure.
+        Contribute your perspective to a living stream of human reflection and see how others quietly make sense of the world.
+        Honest fragments, shared together, become something bigger than any one voice.
+      </p>
+    </header>
+
+    <section class="thoughts" aria-label="Example thought entries">
+      <h2>Recent Anonymous Thoughts</h2>
+      <article class="entry">"Sometimes I miss versions of myself that no one else noticed disappearing."</article>
+      <article class="entry">"I keep pretending I know where I'm going, but most days I'm improvising."</article>
+      <article class="entry">"Being understood feels rare, but reading strangers' thoughts reminds me I'm not alone."</article>
+    </section>
+
+    <section class="email-section" aria-label="Launch updates">
+      <label class="email-label" for="email">Get launch updates:</label>
+      <form action="#" method="post">
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+        <button type="submit">It's part of the stream now.</button>
+      </form>
+    </section>
+
+    <footer>
+      &copy; 2026 Collective Consciousness. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
